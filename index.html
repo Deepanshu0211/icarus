@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icarus · The Boy Who Flew Too Close</title>
+  <meta name="description" content="An interactive retelling of the Greek myth of Icarus and Daedalus, drawn in graphite and charcoal.">
+  <meta name="theme-color" content="#f3ebd8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ebd8'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' fill='%231d1a16'%3EI%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap">
+
+  <link rel="preload" as="image" href="assets/layers/icarus-flight.webp">
+  <link rel="preload" as="image" href="assets/layers/paper.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ Loader ============ -->
+  <div class="loader" role="dialog" aria-label="Loading Icarus">
+    <div class="loader__inner">
+      
+      <p class="loader__word">Icarus</p>
+      <div class="loader__bar"><span class="loader__fill"></span></div>
+      <div class="loader__choices">
+        <button class="loader__btn loader__btn--primary" type="button" data-enter="sound">Enter with sound</button>
+        <button class="loader__btn" type="button" data-enter="silent">Enter in silence</button>
+      </div>
+      <p class="loader__tip">Best with headphones</p>
+    </div>
+  </div>
+
+  <!-- ============ Cursor ============ -->
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__ring"><span class="cursor__label"></span></span>
+    <span class="cursor__dot"></span>
+    <span class="cursor__hint"></span>
+  </div>
+
+  <!-- ============ Film letterbox (slides in for the flight and the fall) ============ -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="heat-haze" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.028" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <div class="letterbox" aria-hidden="true"><span class="letterbox__bar letterbox__bar--top"></span><span class="letterbox__bar letterbox__bar--bottom"></span></div>
+
+  <!-- ============ Sound (the only fixed control) ============ -->
+  <button class="sound-toggle" type="button" aria-pressed="false" data-sound-toggle data-cursor="Sound">
+    <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound-toggle__label">Sound off</span>
+  </button>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ 01 · HERO ============ -->
+    <section class="hero" id="top" data-chapter="Prologue" data-chapter-title="The Boy Who Flew">
+      <div class="sky" data-sky="hero" aria-hidden="true">
+        <div class="sky__canvas">
+          <img class="sky__layer sky__paper" src="assets/layers/paper.webp" alt="" data-preload data-depth="4">
+          <span class="sky__bloom" data-depth="8"></span>
+          <img class="sky__layer sky__sun" src="assets/layers/sun.webp" alt="" data-preload data-depth="8">
+          <img class="sky__layer sky__clouds sky__clouds--left" src="assets/layers/clouds-left.webp" alt="" data-preload data-depth="14">
+          <img class="sky__layer sky__clouds sky__clouds--right" src="assets/layers/clouds-right.webp" alt="" data-preload data-depth="11">
+          <div class="sky__feathers" data-depth="26">
+            <img class="piece" src="assets/feathers/sky-1.webp" alt="" style="--x:5.95%;--y:35.85%;--w:4.69%">
+            <img class="piece" src="assets/feathers/sky-2.webp" alt="" style="--x:16.74%;--y:53.57%;--w:4.02%">
+            <img class="piece" src="assets/feathers/sky-3.webp" alt="" style="--x:7.14%;--y:73.02%;--w:2.90%">
+            <img class="piece" src="assets/feathers/sky-4.webp" alt="" style="--x:91.82%;--y:24.60%;--w:3.50%">
+            <img class="piece" src="assets/feathers/sky-5.webp" alt="" style="--x:86.68%;--y:72.49%;--w:3.94%">
+          </div>
+        </div>
+      </div>
+
+      <canvas class="hero__motes" aria-hidden="true"></canvas>
+
+      <div class="hero__curtain" aria-hidden="true">
+        <span class="hero__curtain-half hero__curtain-half--top"></span>
+        <span class="hero__curtain-half hero__curtain-half--bottom"></span>
+        <p class="hero__credit">Crete, in the age of myths</p>
+      </div>
+
+      <div class="hero__copy hero__copy--title">
+        
+        <h1 class="hero__title">
+          <span class="hero__line">The boy who</span>
+          <span class="hero__line"><em>flew too close.</em></span>
+        </h1>
+      </div>
+
+      <figure class="figure figure--hero" data-figure="hero">
+        <div class="figure__canvas">
+          <img class="figure__body" src="assets/layers/icarus-flight.webp" alt="Pencil drawing of Icarus in flight, arms raised, great feathered wings spread wide." data-preload fetchpriority="high">
+          <img class="piece" src="assets/feathers/flight-1.webp" alt="" style="--x:73.66%;--y:66.40%;--w:5.43%">
+          <img class="piece" src="assets/feathers/flight-2.webp" alt="" style="--x:14.36%;--y:49.60%;--w:7.51%">
+          <img class="piece" src="assets/feathers/flight-3.webp" alt="" style="--x:53.57%;--y:76.46%;--w:4.17%">
+          <img class="piece" src="assets/feathers/flight-4.webp" alt="" style="--x:28.57%;--y:7.94%;--w:4.24%">
+          <img class="piece" src="assets/feathers/flight-5.webp" alt="" style="--x:63.99%;--y:22.49%;--w:3.65%">
+          <img class="piece" src="assets/feathers/flight-6.webp" alt="" style="--x:22.69%;--y:55.82%;--w:2.68%">
+          <img class="piece" src="assets/feathers/flight-7.webp" alt="" style="--x:76.41%;--y:62.43%;--w:3.65%">
+          <img class="piece" src="assets/feathers/flight-8.webp" alt="" style="--x:52.46%;--y:72.35%;--w:2.16%">
+          <img class="piece" src="assets/feathers/flight-9.webp" alt="" style="--x:33.48%;--y:12.70%;--w:1.34%">
+          <img class="piece" src="assets/feathers/flight-10.webp" alt="" style="--x:27.38%;--y:61.77%;--w:1.64%">
+        </div>
+      </figure>
+
+    
+
+    </section>
+
+    <!-- ============ 02 · THE MYTH (a storyboard, read sideways) ============ -->
+    <section class="story" id="myth" data-chapter="I" data-chapter-title="The Myth">
+      <div class="story__track">
+
+        <header class="panel panel--intro">
+          <p class="eyebrow"><span class="eyebrow__rule"></span>The Myth</p>
+          <h2 class="display story__title">A dream above <em>the world.</em></h2>
+          <dl class="cast">
+            <div class="cast__row"><dt>Daedalus</dt><dd>The inventor. The father.</dd></div>
+            <div class="cast__row"><dt>Icarus</dt><dd>His son.</dd></div>
+            <div class="cast__row"><dt>Minos</dt><dd>King of Crete. Their jailer.</dd></div>
+          </dl>
+          <p class="story__hint" aria-hidden="true">
+            <span>Keep scrolling</span>
+            <svg viewBox="0 0 48 12" width="48" height="12"><path d="M0 6h46M40 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+          </p>
+        </header>
+
+        <article class="panel panel--trapped">
+          <header class="panel__head"><h3 class="panel__title">Trapped</h3></header>
+          <div class="panel__art">
+            <div class="annotated">
+              <img src="assets/layers/crete.webp" alt="Pencil landscape of Crete: harbour, galleys, a hilltop fortress and mountains." loading="lazy" decoding="async" width="1344" height="756">
+              <p class="note" style="--nx:77%;--ny:29%"><span class="note__dot"></span><span class="note__text">Father &amp; son, held in the tower</span></p>
+              <p class="note note--left" style="--nx:53%;--ny:73%"><span class="note__dot"></span><span class="note__text">The king’s ships watch every harbour</span></p>
+              <p class="note" style="--nx:24%;--ny:30%"><span class="note__dot"></span><span class="note__text">No road leaves the island</span></p>
+            </div>
+          </div>
+          <p class="panel__line">King Minos kept <em>Daedalus</em> and his son <em>Icarus</em> prisoner on Crete.</p>
+        </article>
+
+        <article class="panel panel--ways">
+          <header class="panel__head"><h3 class="panel__title">The only way out</h3></header>
+          <div class="panel__art">
+            <ul class="ways">
+              <li class="way way--closed">
+                <span class="way__art way__art--land" role="img" aria-label="Mountains of Crete"><span class="way__strike"></span></span>
+                <span class="way__name">Land</span><span class="way__state">Guarded</span>
+              </li>
+              <li class="way way--closed">
+                <span class="way__art way__art--sea" role="img" aria-label="Waves and a galley"><span class="way__strike"></span></span>
+                <span class="way__name">Sea</span><span class="way__state">Guarded</span>
+              </li>
+              <li class="way way--open">
+                <span class="way__art way__art--sky" role="img" aria-label="The sun"></span>
+                <span class="way__name">Sky</span>
+                <span class="way__state"><svg viewBox="0 0 10 16" width="9" height="14" aria-hidden="true"><path d="M5 15V1M1 5l4-4 4 4" fill="none" stroke="currentColor"/></svg>Open</span>
+              </li>
+            </ul>
+          </div>
+          <p class="panel__line">The king ruled the land and the sea. <em>Not the sky.</em></p>
+        </article>
+
+        <article class="panel panel--wings">
+          <header class="panel__head"><h3 class="panel__title">The Wings</h3></header>
+          <div class="panel__art">
+            <div class="wing">
+              <img class="wing__art" src="assets/layers/daedalus-maker.webp" alt="Daedalus seated, a half-built wing across his knees, holding a single feather up to the light." loading="lazy">
+              <span class="wing__wax" aria-hidden="true"></span>
+              <p class="note note--left" style="--nx:77.8%;--ny:8.5%"><span class="note__dot"></span><span class="note__text">One feather at a time</span></p>
+              <p class="note" style="--nx:11.4%;--ny:53%"><span class="note__dot"></span><span class="note__text">Feathers, smallest to largest</span></p>
+              <p class="note" style="--nx:29.9%;--ny:70%"><span class="note__dot"></span><span class="note__text">Wax at the base</span></p>
+              <p class="note" style="--nx:51.4%;--ny:85%"><span class="note__dot"></span><span class="note__text">Thread through the middle</span></p>
+            </div>
+          </div>
+          <p class="panel__line">From feathers, thread and wax, Daedalus built <em>wings for them both.</em></p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 03 · THE WARNING (a flight map) ============ -->
+    <section class="warning" id="warning" data-chapter="II" data-chapter-title="The Warning">
+      <header class="warning__head">
+        <p class="eyebrow eyebrow--center">The Warning</p>
+        <h2 class="display warning__title" data-reveal="lines">Do not fly <em>too high.</em></h2>
+        <p class="warning__say">“Fly the middle way, and follow me.” <span>Daedalus, to his son</span></p>
+      </header>
+
+      <div class="flightmap">
+        <div class="flightmap__zone flightmap__zone--high">
+          <span class="flightmap__art flightmap__art--sun" aria-hidden="true"></span>
+          <p class="flightmap__label"><b>Too high</b><span>The sun melts the wax.</span></p>
+        </div>
+        <div class="flightmap__zone flightmap__zone--mid">
+          <p class="flightmap__label"><b>The middle way</b><span>Safe. Stay close.</span></p>
+        </div>
+        <div class="flightmap__zone flightmap__zone--low">
+          <span class="flightmap__art flightmap__art--sea" aria-hidden="true"></span>
+          <p class="flightmap__label"><b>Too low</b><span>Sea spray soaks the feathers.</span></p>
+        </div>
+
+        <svg class="flightmap__paths flightmap__paths--ghost" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <path class="path path--father" d="M0 320 C 160 290, 300 340, 450 310 S 760 290, 1000 305"/>
+          <path class="path path--son" d="M0 338 C 160 320, 300 350, 450 318 S 700 170, 1000 60"/>
+        </svg>
+        <svg class="flightmap__paths flightmap__paths--solid" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <path class="path path--father" d="M0 320 C 160 290, 300 340, 450 310 S 760 290, 1000 305"/>
+          <path class="path path--son" d="M0 338 C 160 320, 300 350, 450 318 S 700 170, 1000 60"/>
+        </svg>
+
+        <div class="flyer flyer--father" data-flyer="father">
+          <img src="assets/layers/daedalus-flight.webp" alt="">
+          <span>Daedalus</span>
+        </div>
+        <div class="flyer flyer--son" data-flyer="son">
+          <img src="assets/layers/icarus-flight.webp" alt="">
+          <span>Icarus</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · THE ASCENT ============ -->
+    <section class="ascent stage-section" id="ascent" data-chapter="III" data-chapter-title="The Ascent">
+      <div class="stage" data-stage="ascent">
+        <div class="sky sky--ascent" aria-hidden="true">
+          <div class="sky__canvas">
+            <img class="sky__layer sky__paper" src="assets/layers/paper.webp" alt="" loading="lazy">
+            <div class="sky__glow"></div>
+            <img class="sky__layer sky__sun" src="assets/layers/sun.webp" alt="" loading="lazy">
+          </div>
+        </div>
+
+        <img class="stage__plate ascent__heavens" src="assets/layers/heavens.webp" alt="Pencil drawing of temples and colonnades resting on clouds." loading="lazy" decoding="async">
+
+        <div class="sky sky--ascent sky--front" aria-hidden="true">
+          <div class="sky__canvas">
+            <img class="sky__layer sky__clouds sky__clouds--left" src="assets/layers/clouds-left.webp" alt="" loading="lazy">
+            <img class="sky__layer sky__clouds sky__clouds--right" src="assets/layers/clouds-right.webp" alt="" loading="lazy">
+          </div>
+        </div>
+
+        <img class="stage__plate ascent__crete" src="assets/layers/crete.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+        <figure class="figure figure--father" aria-hidden="true">
+          <div class="figure__canvas">
+            <img class="figure__body" src="assets/layers/daedalus-flight.webp" alt="" loading="lazy">
+          </div>
+        </figure>
+
+        <figure class="figure figure--ascent">
+          <div class="figure__canvas">
+            <img class="figure__body" src="assets/layers/icarus-reach.webp" alt="Icarus reaching up towards the sun, wings spread." loading="lazy">
+          </div>
+        </figure>
+
+        <div class="drift" aria-hidden="true">
+          <img class="drift__f" src="assets/feathers/sky-1.webp" alt="" style="--l:14%;--s:3.2vw">
+          <img class="drift__f" src="assets/feathers/sky-4.webp" alt="" style="--l:78%;--s:2.6vw">
+          <img class="drift__f" src="assets/feathers/sky-2.webp" alt="" style="--l:36%;--s:2.2vw">
+          <img class="drift__f" src="assets/feathers/sky-5.webp" alt="" style="--l:62%;--s:3vw">
+          <img class="drift__f" src="assets/feathers/sky-3.webp" alt="" style="--l:88%;--s:1.8vw">
+        </div>
+
+        <div class="heat" aria-hidden="true"></div>
+
+        <header class="stage__head">
+          <p class="eyebrow"><span class="eyebrow__rule"></span>The Ascent</p>
+        </header>
+
+        <ol class="captions" aria-label="The ascent">
+          <li class="caption">He rose above the island,</li>
+          <li class="caption">past the middle way,</li>
+          <li class="caption">above the temples of the gods,</li>
+          <li class="caption">until there was only the sun.</li>
+        </ol>
+
+        <div class="altimeter" aria-hidden="true">
+          <span class="altimeter__label altimeter__label--top">The Sun</span>
+          <span class="altimeter__track">
+            <span class="altimeter__zone"><span>Too high</span></span>
+            <span class="altimeter__ticks"></span>
+            <span class="altimeter__marker"></span>
+          </span>
+          <span class="altimeter__label">The Sea</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · THE FALL ============ -->
+    <section class="fall stage-section" id="fall" data-chapter="IV" data-chapter-title="The Fall">
+      <div class="stage" data-stage="fall">
+        <div class="sky sky--fall" aria-hidden="true">
+          <div class="sky__canvas">
+            <img class="sky__layer sky__paper" src="assets/layers/paper.webp" alt="" loading="lazy">
+            <div class="sky__glow"></div>
+            <img class="sky__layer sky__sun" src="assets/layers/sun.webp" alt="" loading="lazy">
+            <img class="sky__layer sky__clouds sky__clouds--left" src="assets/layers/clouds-left.webp" alt="" loading="lazy">
+            <img class="sky__layer sky__clouds sky__clouds--right" src="assets/layers/clouds-right.webp" alt="" loading="lazy">
+          </div>
+        </div>
+
+        <div class="stage__plate fall__sea">
+          <p class="fall__answer">And the sea answered.</p>
+          <img class="fall__land" src="assets/layers/crete.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        </div>
+
+        <figure class="figure figure--father-far" aria-hidden="true">
+          <div class="figure__canvas">
+            <img class="figure__body" src="assets/layers/daedalus-flight.webp" alt="" loading="lazy">
+          </div>
+        </figure>
+
+        <figure class="figure figure--fall">
+          <div class="figure__canvas">
+            <img class="figure__body" src="assets/layers/icarus-fall.webp" alt="Icarus falling, his wings burning and smoking, feathers tearing loose." loading="lazy">
+            <img class="piece" src="assets/feathers/fall-1.webp" alt="" style="--x:32.37%;--y:69.84%;--w:5.06%">
+            <img class="piece" src="assets/feathers/fall-2.webp" alt="" style="--x:29.69%;--y:65.87%;--w:4.76%">
+            <img class="piece" src="assets/feathers/fall-3.webp" alt="" style="--x:22.10%;--y:19.71%;--w:5.36%">
+            <img class="piece" src="assets/feathers/fall-4.webp" alt="" style="--x:31.32%;--y:57.01%;--w:5.65%">
+            <img class="piece" src="assets/feathers/fall-5.webp" alt="" style="--x:41.37%;--y:71.69%;--w:2.16%">
+            <img class="piece" src="assets/feathers/fall-6.webp" alt="" style="--x:17.19%;--y:53.31%;--w:3.79%">
+            <img class="piece" src="assets/feathers/fall-7.webp" alt="" style="--x:38.17%;--y:53.84%;--w:4.54%">
+            <img class="piece" src="assets/feathers/fall-8.webp" alt="" style="--x:32.81%;--y:31.35%;--w:4.17%">
+            <img class="piece" src="assets/feathers/fall-9.webp" alt="" style="--x:24.48%;--y:68.25%;--w:3.65%">
+            <img class="piece" src="assets/feathers/fall-10.webp" alt="" style="--x:34.30%;--y:44.71%;--w:3.87%">
+            <img class="piece" src="assets/feathers/fall-11.webp" alt="" style="--x:36.90%;--y:51.85%;--w:3.42%">
+            <img class="piece" src="assets/feathers/fall-12.webp" alt="" style="--x:22.77%;--y:78.04%;--w:3.20%">
+            <img class="piece" src="assets/feathers/fall-13.webp" alt="" style="--x:23.66%;--y:62.70%;--w:3.79%">
+            <img class="piece" src="assets/feathers/fall-14.webp" alt="" style="--x:32.74%;--y:49.07%;--w:3.72%">
+            <img class="piece" src="assets/feathers/fall-15.webp" alt="" style="--x:23.36%;--y:45.90%;--w:3.20%">
+            <img class="piece" src="assets/feathers/fall-16.webp" alt="" style="--x:47.02%;--y:64.42%;--w:2.38%">
+            <img class="piece" src="assets/feathers/fall-17.webp" alt="" style="--x:41.15%;--y:82.41%;--w:2.38%">
+            <img class="piece" src="assets/feathers/fall-18.webp" alt="" style="--x:36.24%;--y:79.10%;--w:1.71%">
+            <img class="piece" src="assets/feathers/fall-19.webp" alt="" style="--x:28.42%;--y:49.34%;--w:2.23%">
+            <img class="piece" src="assets/feathers/fall-20.webp" alt="" style="--x:39.06%;--y:48.68%;--w:2.53%">
+            <img class="piece" src="assets/feathers/fall-21.webp" alt="" style="--x:38.39%;--y:61.64%;--w:1.19%">
+            <img class="piece" src="assets/feathers/fall-22.webp" alt="" style="--x:43.68%;--y:10.85%;--w:1.19%">
+            <img class="piece" src="assets/feathers/fall-23.webp" alt="" style="--x:54.69%;--y:18.39%;--w:1.12%">
+            <img class="piece" src="assets/feathers/fall-24.webp" alt="" style="--x:49.93%;--y:31.35%;--w:1.26%">
+            <img class="piece" src="assets/feathers/fall-25.webp" alt="" style="--x:27.08%;--y:38.36%;--w:2.83%">
+            <img class="piece" src="assets/feathers/fall-26.webp" alt="" style="--x:36.46%;--y:32.54%;--w:1.79%">
+            <img class="piece" src="assets/feathers/fall-27.webp" alt="" style="--x:46.28%;--y:23.68%;--w:2.08%">
+            <img class="piece" src="assets/feathers/fall-28.webp" alt="" style="--x:26.34%;--y:58.47%;--w:2.23%">
+            <img class="piece" src="assets/feathers/fall-29.webp" alt="" style="--x:45.61%;--y:71.30%;--w:1.93%">
+            <img class="piece" src="assets/feathers/fall-30.webp" alt="" style="--x:40.85%;--y:61.11%;--w:1.49%">
+            <img class="piece" src="assets/feathers/fall-31.webp" alt="" style="--x:48.44%;--y:70.24%;--w:1.86%">
+            <img class="piece" src="assets/feathers/fall-32.webp" alt="" style="--x:34.23%;--y:26.98%;--w:1.49%">
+          </div>
+        </figure>
+
+        <header class="stage__head">
+          <p class="eyebrow"><span class="eyebrow__rule"></span>The Fall</p>
+        </header>
+
+        <ol class="captions captions--right" aria-label="The fall">
+          <li class="caption">The wax grew soft.</li>
+          <li class="caption">Feather by feather, they let go.</li>
+          <li class="caption">He called out for his father.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 05b · ICARIA ============ -->
+    <section class="icaria stage-section" id="icaria" data-chapter="IV" data-chapter-title="Icaria" aria-labelledby="icaria-title">
+      <div class="stage" data-stage="icaria">
+        <div class="icaria__sea" aria-hidden="true">
+          <span class="icaria__glow"></span>
+          <img class="icaria__isle" src="assets/layers/isle.webp" alt="" loading="lazy">
+          <span class="icaria__horizon"></span>
+          <canvas class="icaria__canvas"></canvas>
+        </div>
+
+        <figure class="figure figure--searching" aria-hidden="true">
+          <div class="figure__canvas">
+            <img class="figure__body" src="assets/layers/daedalus-glide.webp" alt="" loading="lazy">
+          </div>
+        </figure>
+
+        <div class="icaria__floats" aria-hidden="true">
+          <span class="icaria__float" data-py="0.02" style="--x:16.0%;--s:0.41;top:calc(64% + 2.0%);z-index:2">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-3.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.19" style="--x:54.1%;--s:0.94;top:calc(64% + 19.0%);z-index:19">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-6.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.071" style="--x:92.2%;--s:0.57;top:calc(64% + 7.1%);z-index:7">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-8.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.274" style="--x:38.3%;--s:1.2;top:calc(64% + 27.4%);z-index:27">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-11.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.141" style="--x:76.4%;--s:0.79;top:calc(64% + 14.1%);z-index:14">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-14.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.035" style="--x:22.5%;--s:0.46;top:calc(64% + 3.5%);z-index:3">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-17.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.221" style="--x:60.6%;--s:1.04;top:calc(64% + 22.1%);z-index:22">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-19.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.096" style="--x:6.7%;--s:0.65;top:calc(64% + 9.6%);z-index:9">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-21.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.308" style="--x:44.8%;--s:1.3;top:calc(64% + 30.8%);z-index:30">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-23.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.171" style="--x:82.9%;--s:0.88;top:calc(64% + 17.1%);z-index:17">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-25.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.056" style="--x:29.0%;--s:0.52;top:calc(64% + 5.6%);z-index:5">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-27.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.254" style="--x:67.1%;--s:1.14;top:calc(64% + 25.4%);z-index:25">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-29.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.124" style="--x:13.2%;--s:0.73;top:calc(64% + 12.4%);z-index:12">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-30.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.025" style="--x:51.3%;--s:0.43;top:calc(64% + 2.5%);z-index:2">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-31.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.202" style="--x:89.4%;--s:0.98;top:calc(64% + 20.2%);z-index:20">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-2.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.08" style="--x:35.6%;--s:0.6;top:calc(64% + 8.0%);z-index:8">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-5.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.287" style="--x:73.7%;--s:1.24;top:calc(64% + 28.7%);z-index:28">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-9.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.152" style="--x:19.8%;--s:0.82;top:calc(64% + 15.2%);z-index:15">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-13.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.043" style="--x:57.9%;--s:0.48;top:calc(64% + 4.3%);z-index:4">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-16.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.233" style="--x:96.0%;--s:1.07;top:calc(64% + 23.3%);z-index:23">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-24.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.106" style="--x:42.1%;--s:0.68;top:calc(64% + 10.6%);z-index:10">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-28.webp" alt="" loading="lazy">
+          </span>
+          <span class="icaria__float" data-py="0.321" style="--x:80.2%;--s:1.35;top:calc(64% + 32.1%);z-index:32">
+            <span class="icaria__ripple"></span><span class="icaria__ripple"></span>
+            <img src="assets/feathers/fall-12.webp" alt="" loading="lazy">
+          </span>
+        </div>
+
+        <header class="stage__head">
+          <p class="eyebrow"><span class="eyebrow__rule"></span>Icaria</p>
+        </header>
+
+        <ol class="captions" aria-label="Icaria">
+          <li class="caption">Daedalus circled the water.</li>
+          <li class="caption">He found only feathers.</li>
+        </ol>
+
+        <div class="icaria__close">
+          <h2 class="display icaria__title" id="icaria-title">He named the island <em>after his son.</em></h2>
+          <p class="icaria__note">To this day, it is called Icaria.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · THE ENDING ============ -->
+    <section class="ending" id="ending" data-chapter="V" data-chapter-title="The Ending">
+      <div class="ending__feather" aria-hidden="true" data-float="1.1">
+        <img src="assets/feathers/sky-2.webp" alt="" loading="lazy">
+      </div>
+     
+      <span class="ending__horizon" aria-hidden="true"></span>
+     
+    </section>
+
+    <!-- ============ 07 · EPILOGUE: YOUR FLIGHT (hold to fly) ============ -->
+   
+  </main>
+
+  <!-- ============ Footer / About ============ -->
+  <footer class="footer" id="about" data-chapter="VI" data-chapter-title="About">
+    <div class="footer__top">
+      <nav class="footer__index" aria-label="Chapters">
+        <p class="eyebrow">Index of chapters</p>
+        <ol>
+          <li><a href="#myth">The Myth</a></li>
+          <li><a href="#warning">The Warning</a></li>
+          <li><a href="#ascent">The Ascent</a></li>
+          <li><a href="#fall">The Fall</a></li>
+          <li><a href="#icaria">Icaria</a></li>
+          <li><a href="#ending">The Ending</a></li>
+        </ol>
+      </nav>
+      <button class="to-top" type="button" data-back-to-top data-cursor="Rise">
+        <span class="to-top__arrow" aria-hidden="true"><svg viewBox="0 0 24 48" width="14" height="28"><path d="M12 47V2M3 11l9-9 9 9" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+        <span class="to-top__label">Return to the sky</span>
+      </button>
+    </div>
+
+    <p class="footer__word" aria-hidden="true">Icarus</p>
+    <div class="footer__base">
+      <p class="footer__brand">Icarus</p>
+      <p class="footer__tag">A story of ambition, freedom and consequence.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/flight.js" defer></script>
+  <script src="js/sea.js" defer></script>
+  <script src="js/hero-sky.js" defer></script>
+  <script src="js/hero-shed.js" defer></script>
+  <script src="js/gulls.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
